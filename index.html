@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pocket Planet - Web Sandbox Game</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div id="game-container">
+        <!-- Game canvas will be inserted here -->
+        <canvas id="game-canvas"></canvas>
+        
+        <!-- UI Overlay -->
+        <div id="ui-overlay">
+            <!-- Hotbar/Inventory -->
+            <div id="hotbar">
+                <div class="hotbar-slot" data-slot="0"></div>
+                <div class="hotbar-slot" data-slot="1"></div>
+                <div class="hotbar-slot" data-slot="2"></div>
+                <div class="hotbar-slot" data-slot="3"></div>
+                <div class="hotbar-slot" data-slot="4"></div>
+                <div class="hotbar-slot" data-slot="5"></div>
+            </div>
+            
+            <!-- Mobile Controls -->
+            <div id="mobile-controls" class="mobile-only">
+                <div id="joystick-container"></div>
+                <div id="action-buttons">
+                    <button id="jump-btn" class="action-btn">Jump</button>
+                    <button id="mine-btn" class="action-btn">Mine</button>
+                    <button id="build-btn" class="action-btn">Build</button>
+                </div>
+            </div>
+            
+            <!-- Desktop Controls Info -->
+            <div id="controls-info" class="desktop-only">
+                <div class="control-hint">WASD: Move | Space: Jump | Click: Mine/Build | Tab: Inventory</div>
+            </div>
+            
+            <!-- Pause Menu -->
+            <div id="pause-menu" class="menu hidden">
+                <h2>Pocket Planet</h2>
+                <button id="resume-btn">Resume</button>
+                <button id="save-btn">Save Game</button>
+                <button id="load-btn">Load Game</button>
+                <button id="settings-btn">Settings</button>
+            </div>
+            
+            <!-- Inventory Menu -->
+            <div id="inventory-menu" class="menu hidden">
+                <h3>Inventory</h3>
+                <div id="inventory-grid"></div>
+                <div id="crafting-panel">
+                    <h4>Crafting</h4>
+                    <div id="crafting-recipes"></div>
+                </div>
+                <button id="close-inventory">Close</button>
+            </div>
+            
+            <!-- Loading Screen -->
+            <div id="loading-screen">
+                <h1>Pocket Planet</h1>
+                <div class="loading-spinner"></div>
+                <p>Loading your tiny world...</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Three.js and dependencies -->
+    <script src="https://unpkg.com/three@0.128.0/build/three.min.js"></script>
+    <script src="https://unpkg.com/cannon@0.20.0/build/cannon.min.js"></script>
+    <script src="https://unpkg.com/nipplejs@0.10.1/dist/nipplejs.min.js"></script>
+    
+    <!-- Game modules -->
+    <script src="js/utils.js"></script>
+    <script src="js/planet.js"></script>
+    <script src="js/player.js"></script>
+    <script src="js/blocks.js"></script>
+    <script src="js/inventory.js"></script>
+    <script src="js/crafting.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/game.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
+
